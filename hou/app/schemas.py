@@ -47,6 +47,10 @@ class ChatRequest(BaseModel):
     content: str
 
 
+class RegenerateRequest(BaseModel):
+    model: str
+
+
 class RenameRequest(BaseModel):
     title: str
 
