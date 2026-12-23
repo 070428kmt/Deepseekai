@@ -45,3 +45,19 @@ def test_forged_token_rejected(settings):
 def test_rate_limit_11th_call_blocked():
     assert all(check_rate_limit("1.2.3.4") for _ in range(10))
     assert check_rate_limit("1.2.3.4") is False
+
+
+async def test_login_non_ascii_password(client, settings):
+    settings.auth_password = "中文密码123"
+    r = await client.post(
+        "/api/auth/login", json={"username": "admin", "password": "中文密码123"}
+    )
+    assert r.status_code == 200
+
+
+async def test_login_wrong_non_ascii_password_401(client, settings):
+    settings.auth_password = "中文密码123"
+    r = await client.post(
+        "/api/auth/login", json={"username": "admin", "password": "错误密码"}
+    )
+    assert r.status_code == 401
