@@ -59,6 +59,16 @@ async def client(engine, settings, session_factory):
         yield c
 
 
+@pytest.fixture
+def fake_upstream(monkeypatch):
+    from tests.fakes import install_fake
+
+    def _install(chunks=(), raise_exc=None, stream_exc=None):
+        return install_fake(monkeypatch, chunks, raise_exc, stream_exc)
+
+    return _install
+
+
 @pytest_asyncio.fixture
 async def auth_headers(client):
     r = await client.post(
