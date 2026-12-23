@@ -4,6 +4,7 @@ from fastapi import FastAPI
 
 from app.config import get_settings
 from app.database import configure, init_db, make_engine
+from app.routers import auth as auth_router
 
 
 @asynccontextmanager
@@ -18,7 +19,9 @@ async def lifespan(app: FastAPI):
 
 
 def create_app() -> FastAPI:
-    return FastAPI(title="AI 聊天助手", lifespan=lifespan)
+    app = FastAPI(title="AI 聊天助手", lifespan=lifespan)
+    app.include_router(auth_router.router)
+    return app
 
 
 app = create_app()

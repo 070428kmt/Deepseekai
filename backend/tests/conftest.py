@@ -7,6 +7,14 @@ from app.database import configure, get_db, init_db, make_engine, make_session_f
 from app.main import create_app
 
 
+@pytest.fixture(autouse=True)
+def _reset_rate_limit():
+    from app import auth
+
+    auth._RATE_BUCKET.clear()
+    yield
+
+
 @pytest.fixture
 def settings():
     return Settings(
@@ -18,7 +26,7 @@ def settings():
         ],
         auth_username="admin",
         auth_password="pw123",
-        jwt_secret="test-secret",
+        jwt_secret="test-secret-0123456789abcdef0123456789abcdef",
         _env_file=None,
     )
 
@@ -49,3 +57,12 @@ async def client(engine, settings, session_factory):
     app.dependency_overrides[get_db] = override_get_db
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
         yield c
+
+
+@pytest_asyncio.fixture
+async def auth_headers(client):
+    r = await client.post(
+        "/api/auth/login", json={"username": "admin", "password": "pw123"}
+    )
+    assert r.status_code == 200
+    return {"Authorization": f"Bearer {r.json()['token']}"}
