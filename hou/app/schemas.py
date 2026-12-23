@@ -41,6 +41,12 @@ class MessageOut(BaseModel):
     created_at: datetime
 
 
+class ChatRequest(BaseModel):
+    conversation_id: int | None = None
+    model: str
+    content: str
+
+
 class RenameRequest(BaseModel):
     title: str
 
