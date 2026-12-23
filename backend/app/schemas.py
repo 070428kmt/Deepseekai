@@ -11,3 +11,9 @@ class LoginRequest(BaseModel):
 class LoginResponse(BaseModel):
     token: str
     expires_at: datetime
+
+
+class ModelOut(BaseModel):
+    id: str
+    name: str
+    reasoning: bool
