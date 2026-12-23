@@ -1,10 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import RequireAuth from "./components/RequireAuth";
+import Chat from "./pages/Chat";
 import Login from "./pages/Login";
-
-function ChatPlaceholder() {
-  return <div>聊天页（Task 11 实现）</div>;
-}
 
 export default function App() {
   return (
@@ -15,7 +12,7 @@ export default function App() {
           path="/"
           element={
             <RequireAuth>
-              <ChatPlaceholder />
+              <Chat />
             </RequireAuth>
           }
         />
