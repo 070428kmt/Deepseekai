@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from app.config import get_settings
 from app.database import configure, init_db, make_engine
 from app.routers import auth as auth_router
+from app.routers import conversations as conversations_router
 from app.routers import models as models_router
 
 
@@ -23,6 +24,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title="AI 聊天助手", lifespan=lifespan)
     app.include_router(auth_router.router)
     app.include_router(models_router.router)
+    app.include_router(conversations_router.router)
     return app
 
 
